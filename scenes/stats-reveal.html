@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Animated Data / Stats Reveal</title>
+<meta name="description" content="Stats reveal scene: 15 years count-up with ring, 500+ projects with flying browser icons, rocket launch, condensing into a summary bar. 7.4s, 1600x900." />
+<style>
+  :root{
+    --dark:#133D33;
+    --teal:#165547;
+    --gold:#F1B508;
+    --mustard:#FDC622;
+    --white:#FFFFFF;
+
+    --ring-len: 817;
+    --trail-len: 700;
+
+    /* absolute timeline (seconds), total 7.4s */
+    --t-act1-count-d: 1.3s;
+    --t-act1-label:   0.9s;
+
+    --t-act2-count-start: 1.6s;
+    --t-act2-count-d:     1.3s;
+    --t-act2-label:       2.9s;
+
+    --t-act3-rocket-start: 3.85s;
+    --t-act3-rocket-d:     0.85s;
+    --t-act3-text:         4.7s;
+
+    --t-act4-in:    5.6s;
+    --t-act4-in-d:  0.5s;
+    --t-act4-pulse: 6.2s;
+  }
+
+  @property --num15{
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --num500{
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#0b0b0b;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:1600px;
+    height:900px;
+    background:linear-gradient(135deg, var(--dark) 0%, var(--teal) 100%);
+    overflow:hidden;
+    font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    animation: sceneOut 0.4s ease-in 7.0s forwards;
+  }
+  @keyframes sceneOut{
+    0%   { opacity:1; }
+    100% { opacity:0; }
+  }
+
+  .act{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+  }
+
+  .act-label{
+    margin-top:34px;
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:7px;
+    color:var(--white);
+    text-align:center;
+    opacity:0;
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeInUp{
+    0%   { opacity:0; transform:translateY(18px); }
+    100% { opacity:1; transform:translateY(0); }
+  }
+
+  /* ================= ACT 1 : YEARS ================= */
+  #act1{ animation: act1Opacity 7.4s linear forwards; }
+  @keyframes act1Opacity{
+    0%      { opacity:1; }
+    20.27%  { opacity:1; } /* 1.5s */
+    24.32%  { opacity:0; } /* 1.8s */
+    100%    { opacity:0; }
+  }
+
+  .ring-wrap{
+    position:relative;
+    width:340px;
+    height:340px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  svg.ring-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    transform:rotate(-90deg);
+  }
+  .ring-track{
+    fill:none;
+    stroke:rgba(255,255,255,0.12);
+    stroke-width:10;
+  }
+  .ring-progress{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:10;
+    stroke-linecap:round;
+    stroke-dasharray: var(--ring-len);
+    stroke-dashoffset: var(--ring-len);
+    filter: drop-shadow(0 0 10px rgba(241,181,8,0.7));
+    animation: ringDraw var(--t-act1-count-d) cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes ringDraw{
+    from { stroke-dashoffset: var(--ring-len); }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  .counter{
+    position:relative;
+    z-index:2;
+    font-weight:900;
+    color:var(--white);
+    line-height:1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .counter-15{
+    font-size:150px;
+    counter-reset: c15 var(--num15);
+    --num15:0;
+    animation: countTo15 var(--t-act1-count-d) cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .counter-15::after{ content: counter(c15); }
+  @keyframes countTo15{
+    from { --num15:0; }
+    to   { --num15:15; }
+  }
+
+  .label1{ animation-delay: var(--t-act1-label); }
+
+  /* ================= ACT 2 : PROJECTS ================= */
+  #act2{ animation: act2Opacity 7.4s linear forwards; }
+  @keyframes act2Opacity{
+    0%      { opacity:0; }
+    20.27%  { opacity:0; } /* 1.5s */
+    20.95%  { opacity:1; } /* 1.55s */
+    47.30%  { opacity:1; } /* 3.5s */
+    51.35%  { opacity:0; } /* 3.8s */
+    100%    { opacity:0; }
+  }
+
+  .grid-wrap{
+    position:relative;
+    width:760px;
+    height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  svg.icon-grid{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+  }
+  .browser-icon{
+    fill:none;
+    stroke:var(--mustard);
+    stroke-width:3.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0;
+    animation: iconFlyIn 0.55s cubic-bezier(.2,.8,.3,1.1) forwards;
+  }
+  @keyframes iconFlyIn{
+    0%   { opacity:0; transform:translate(var(--fx),var(--fy)) scale(0.35); }
+    70%  { opacity:0.9; }
+    100% { opacity:0.55; transform:translate(0,0) scale(1); }
+  }
+  #bi-1{ animation-delay:1.62s; }
+  #bi-2{ animation-delay:1.74s; }
+  #bi-3{ animation-delay:1.86s; }
+  #bi-4{ animation-delay:1.98s; }
+  #bi-5{ animation-delay:2.10s; }
+  #bi-6{ animation-delay:2.22s; }
+
+  .counter-500{
+    font-size:170px;
+    z-index:2;
+    counter-reset: c500 var(--num500);
+    --num500:0;
+    animation: countTo500 var(--t-act2-count-d) cubic-bezier(.16,1,.3,1) var(--t-act2-count-start) forwards;
+  }
+  .counter-500::after{ content: counter(c500) "+"; }
+  @keyframes countTo500{
+    from { --num500:0; }
+    to   { --num500:500; }
+  }
+
+  .label2{ animation-delay: var(--t-act2-label); }
+
+  /* ================= ACT 3 : ROCKET ================= */
+  #act3{ animation: act3Opacity 7.4s linear forwards; }
+  @keyframes act3Opacity{
+    0%      { opacity:0; }
+    47.30%  { opacity:0; } /* 3.5s */
+    47.97%  { opacity:1; } /* 3.55s */
+    74.32%  { opacity:1; } /* 5.5s */
+    78.38%  { opacity:0; transform:scale(0.35) translateY(160px); } /* 5.8s */
+    100%    { opacity:0; }
+  }
+
+  .rocket-wrap{
+    position:relative;
+    width:760px;
+    height:520px;
+  }
+  svg.rocket-scene{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+  .pad-art{
+    fill:none;
+    stroke:var(--white);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0;
+    animation: fadeInUp 0.4s ease-out 3.5s forwards;
+  }
+  .trail-path{
+    fill:none;
+    stroke:url(#trailGrad);
+    stroke-width:5;
+    stroke-linecap:round;
+    stroke-dasharray: var(--trail-len);
+    stroke-dashoffset: var(--trail-len);
+    opacity:0;
+    animation:
+      trailDraw var(--t-act3-rocket-d) ease-out var(--t-act3-rocket-start) forwards,
+      trailShow 0.05s linear var(--t-act3-rocket-start) forwards;
+  }
+  @keyframes trailDraw{
+    from { stroke-dashoffset: var(--trail-len); }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes trailShow{
+    to { opacity:1; }
+  }
+
+  .rocket-art{
+    fill:none;
+    stroke:var(--white);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0;
+    offset-path: path('M130,430 C240,300 400,150 615,65');
+    offset-rotate: auto;
+    offset-distance: 0%;
+    animation:
+      rocketMove var(--t-act3-rocket-d) ease-in var(--t-act3-rocket-start) forwards,
+      rocketShow 0.05s linear var(--t-act3-rocket-start) forwards;
+  }
+  .rocket-window{ fill:var(--teal); stroke:var(--white); stroke-width:2.5; }
+  @keyframes rocketMove{
+    from { offset-distance: 0%; }
+    to   { offset-distance: 100%; }
+  }
+  @keyframes rocketShow{
+    to { opacity:1; }
+  }
+
+  .label3{
+    animation-delay: var(--t-act3-text);
+    font-size:40px;
+    letter-spacing:3px;
+    line-height:1.35;
+  }
+
+  /* ================= ACT 4 : SUMMARY BAR ================= */
+  #act4{ animation: act4Opacity 7.4s linear forwards; }
+  @keyframes act4Opacity{
+    0%      { opacity:0; transform:scale(0.85) translateY(20px); }
+    75.68%  { opacity:0; transform:scale(0.85) translateY(20px); } /* 5.6s */
+    82.43%  { opacity:1; transform:scale(1) translateY(0); }        /* 6.1s */
+    100%    { opacity:1; transform:scale(1) translateY(0); }
+  }
+
+  .summary-bar{
+    display:flex;
+    align-items:center;
+    gap:56px;
+    padding:36px 74px;
+    border-radius:22px;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(241,181,8,0.55);
+    box-shadow: 0 0 20px 2px rgba(241,181,8,0.35);
+    animation: barGlowPulse 1.4s ease-in-out var(--t-act4-pulse) infinite;
+  }
+  @keyframes barGlowPulse{
+    0%,100% { box-shadow: 0 0 18px 2px rgba(241,181,8,0.35); }
+    50%     { box-shadow: 0 0 48px 10px rgba(253,198,34,0.7); }
+  }
+
+  .summary-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    min-width:150px;
+  }
+  .summary-divider{
+    width:2px;
+    height:76px;
+    background:rgba(255,255,255,0.22);
+  }
+  .mini-icon-wrap{
+    position:relative;
+    width:64px;
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .mini-ring{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:6;
+  }
+  .mini-num{
+    font-size:46px;
+    font-weight:900;
+    color:var(--white);
+  }
+  .mini-label{
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:3px;
+    color:var(--mustard);
+  }
+  .mini-browser{
+    fill:none;
+    stroke:var(--mustard);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .mini-rocket{
+    fill:none;
+    stroke:var(--white);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- ACT 1: 15 YEARS OF EXPERIENCE -->
+  <div class="act" id="act1">
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 340 340">
+        <circle class="ring-track" cx="170" cy="170" r="130"/>
+        <circle class="ring-progress" cx="170" cy="170" r="130"/>
+      </svg>
+      <div class="counter counter-15"></div>
+    </div>
+    <div class="act-label label1">YEARS OF EXPERIENCE</div>
+  </div>
+
+  <!-- ACT 2: 500+ PROJECTS DELIVERED -->
+  <div class="act" id="act2">
+    <div class="grid-wrap">
+      <svg class="icon-grid" viewBox="0 0 760 420">
+        <defs>
+          <g id="art-browser">
+            <rect x="0" y="0" width="96" height="70" rx="8"/>
+            <line x1="0" y1="20" x2="96" y2="20"/>
+            <circle cx="13" cy="10" r="2.6"/>
+            <circle cx="24" cy="10" r="2.6"/>
+            <circle cx="35" cy="10" r="2.6"/>
+            <line x1="14" y1="38" x2="82" y2="38"/>
+            <line x1="14" y1="52" x2="58" y2="52"/>
+          </g>
+        </defs>
+        <use id="bi-1" class="browser-icon" href="#art-browser" x="52" y="30" style="--fx:-260px; --fy:-260px;"/>
+        <use id="bi-2" class="browser-icon" href="#art-browser" x="612" y="30" style="--fx:260px; --fy:-260px;"/>
+        <use id="bi-3" class="browser-icon" href="#art-browser" x="10" y="175" style="--fx:-280px; --fy:0px;"/>
+        <use id="bi-4" class="browser-icon" href="#art-browser" x="654" y="175" style="--fx:280px; --fy:0px;"/>
+        <use id="bi-5" class="browser-icon" href="#art-browser" x="52" y="320" style="--fx:-260px; --fy:260px;"/>
+        <use id="bi-6" class="browser-icon" href="#art-browser" x="612" y="320" style="--fx:260px; --fy:260px;"/>
+      </svg>
+      <div class="counter counter-500"></div>
+    </div>
+    <div class="act-label label2">PROJECTS DELIVERED</div>
+  </div>
+
+  <!-- ACT 3: ROCKET LAUNCH -->
+  <div class="act" id="act3">
+    <div class="rocket-wrap">
+      <svg class="rocket-scene" viewBox="0 0 760 520">
+        <defs>
+          <linearGradient id="trailGrad" x1="130" y1="430" x2="615" y2="65" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F1B508" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#FDC622" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+
+        <g transform="translate(130,470)">
+          <g class="pad-art">
+            <rect x="-30" y="-10" width="60" height="10" rx="2"/>
+            <line x1="-22" y1="0" x2="-30" y2="40"/>
+            <line x1="22" y1="0" x2="30" y2="40"/>
+            <line x1="-30" y1="40" x2="30" y2="40"/>
+            <line x1="-6" y1="-10" x2="-6" y2="-30"/>
+            <line x1="6" y1="-10" x2="6" y2="-30"/>
+            <line x1="-6" y1="-30" x2="6" y2="-30"/>
+          </g>
+        </g>
+
+        <path class="trail-path" d="M130,430 C240,300 400,150 615,65"/>
+
+        <g class="rocket-art">
+          <path d="M25,17 L5,5 L25,10 Z"/>
+          <rect x="25" y="17" width="70" height="20" rx="10"/>
+          <path d="M95,17 L118,27 L95,37 Z"/>
+          <path d="M25,37 L5,49 L25,44 Z"/>
+          <circle class="rocket-window" cx="55" cy="27" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="act-label label3">CUSTOM BUILT.<br/>DESIGNED TO SCALE.</div>
+  </div>
+
+  <!-- ACT 4: SUMMARY BAR -->
+  <div class="act" id="act4">
+    <div class="summary-bar">
+
+      <div class="summary-item">
+        <div class="mini-icon-wrap">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle class="mini-ring" cx="32" cy="32" r="26"/>
+          </svg>
+        </div>
+        <div class="mini-num">15</div>
+        <div class="mini-label">YEARS</div>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-item">
+        <div class="mini-icon-wrap">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <rect class="mini-browser" x="10" y="14" width="44" height="34" rx="5"/>
+            <line class="mini-browser" x1="10" y1="24" x2="54" y2="24"/>
+          </svg>
+        </div>
+        <div class="mini-num">500+</div>
+        <div class="mini-label">PROJECTS</div>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-item">
+        <div class="mini-icon-wrap">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <g class="mini-rocket" transform="translate(12,10) rotate(45 20 20)">
+              <path d="M8,10 L0,4 L8,7 Z"/>
+              <rect x="8" y="10" width="26" height="12" rx="6"/>
+              <path d="M34,10 L44,16 L34,22 Z"/>
+              <path d="M8,22 L0,28 L8,25 Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mini-label">SCALES WITH YOU</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
