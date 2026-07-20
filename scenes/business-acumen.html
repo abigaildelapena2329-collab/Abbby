@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Business Acumen — Strategic Thinking</title>
+<meta name="description" content="Business acumen scene: strategy, margins, market icons converge into a single node. 6s, 1600x900." />
+<style>
+  :root{
+    --teal:#165547;
+    --gold:#F1B508;
+    --mustard:#FDC622;
+    --white:#FFFFFF;
+
+    /* absolute timeline (seconds) */
+    --t-title-in-start: 0.0s;
+    --t-title-in-end:   1.5s;
+    --t-title-out-end:  1.85s;
+
+    --t-icon1-start: 1.50s;
+    --t-icon2-start: 2.17s;
+    --t-icon3-start: 2.83s;
+    --t-icon-dur:    0.55s;
+
+    --t-line12-start: 1.95s;
+    --t-line23-start: 2.60s;
+    --t-line13-start: 3.10s;
+    --t-line-dur:     0.40s;
+
+    --t-converge-start: 3.50s;
+    --t-converge-end:   4.30s;
+
+    --t-node-start: 4.05s;
+    --t-node-end:   4.55s;
+
+    --t-ring1-start: 4.55s;
+    --t-ring2-start: 4.85s;
+    --t-ring-dur:    1.05s;
+
+    --t-scene-out-start: 5.65s;
+    --t-scene-out-end:   6.00s;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#0b0b0b;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:1600px;
+    height:900px;
+    background:var(--teal);
+    overflow:hidden;
+    font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* ---------- title ---------- */
+  .title{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:78%;
+    text-align:center;
+    color:var(--white);
+    font-weight:900;
+    font-size:64px;
+    line-height:1.15;
+    letter-spacing:1px;
+    opacity:0;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.25);
+    animation: titleInOut 6s linear forwards;
+  }
+
+  @keyframes titleInOut{
+    0%      { opacity:0; transform:translate(-50%,-50%) scale(0.94); }
+    25%     { opacity:1; transform:translate(-50%,-50%) scale(1);    } /* 1.5s / 6s */
+    30.8%   { opacity:0; transform:translate(-50%,-50%) scale(1);    } /* 1.85s / 6s */
+    100%    { opacity:0; }
+  }
+
+  /* ---------- network svg ---------- */
+  svg.network{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+
+  .icon-group{
+    opacity:0;
+  }
+
+  .icon-badge{
+    fill: var(--teal);
+    stroke: var(--gold);
+    stroke-width:3;
+  }
+
+  .icon-art{
+    fill:none;
+    stroke:var(--white);
+    stroke-width:4.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .icon-art.filled{
+    fill:var(--white);
+    stroke:none;
+  }
+
+  .icon-label{
+    fill:var(--white);
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-anchor:middle;
+  }
+
+  .link{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:3.5;
+    stroke-linecap:round;
+    opacity:0;
+  }
+
+  #icon-strategy{ animation:
+      iconReveal var(--t-icon-dur) ease-out var(--t-icon1-start) forwards,
+      iconPulse  0.5s ease-out calc(var(--t-icon1-start) + 0.25s) 1,
+      iconConverge 0.8s cubic-bezier(.55,0,.85,.35) var(--t-converge-start) forwards;
+  }
+  #icon-margins{ animation:
+      iconReveal var(--t-icon-dur) ease-out var(--t-icon2-start) forwards,
+      iconPulse  0.5s ease-out calc(var(--t-icon2-start) + 0.25s) 1,
+      iconConvergeCenter 0.8s cubic-bezier(.55,0,.85,.35) var(--t-converge-start) forwards;
+  }
+  #icon-market{ animation:
+      iconReveal var(--t-icon-dur) ease-out var(--t-icon3-start) forwards,
+      iconPulse  0.5s ease-out calc(var(--t-icon3-start) + 0.25s) 1,
+      iconConvergeRight 0.8s cubic-bezier(.55,0,.85,.35) var(--t-converge-start) forwards;
+  }
+
+  @keyframes iconReveal{
+    0%   { opacity:0; transform:scale(0.4); }
+    70%  { opacity:1; transform:scale(1.08); }
+    100% { opacity:1; transform:scale(1); }
+  }
+
+  @keyframes iconPulse{
+    0%   { filter:none; }
+    40%  { filter:drop-shadow(0 0 22px var(--mustard)) drop-shadow(0 0 40px rgba(241,181,8,0.55)); }
+    100% { filter:none; }
+  }
+
+  @keyframes iconConverge{
+    0%   { transform:scale(1) translate(0,0); opacity:1; }
+    100% { transform:scale(0.05) translate(380px,-80px); opacity:0; }
+  }
+  @keyframes iconConvergeCenter{
+    0%   { transform:scale(1) translate(0,0); opacity:1; }
+    100% { transform:scale(0.05) translate(0,120px); opacity:0; }
+  }
+  @keyframes iconConvergeRight{
+    0%   { transform:scale(1) translate(0,0); opacity:1; }
+    100% { transform:scale(0.05) translate(-380px,-80px); opacity:0; }
+  }
+
+  #line-12{ animation: drawLine var(--t-line-dur) ease-out var(--t-line12-start) forwards, fadeOutLine 0.3s ease-in var(--t-converge-start) forwards; }
+  #line-23{ animation: drawLine var(--t-line-dur) ease-out var(--t-line23-start) forwards, fadeOutLine 0.3s ease-in var(--t-converge-start) forwards; }
+  #line-13{ animation: drawLine var(--t-line-dur) ease-out var(--t-line13-start) forwards, fadeOutLine 0.3s ease-in var(--t-converge-start) forwards; }
+
+  @keyframes drawLine{
+    0%   { opacity:1; stroke-dashoffset: var(--len); }
+    100% { opacity:1; stroke-dashoffset: 0; }
+  }
+  @keyframes fadeOutLine{
+    0%   { opacity:1; }
+    100% { opacity:0; }
+  }
+
+  /* ---------- convergence node ---------- */
+  #node-core{
+    opacity:0;
+    fill:var(--mustard);
+    animation:
+      nodeIn 0.5s cubic-bezier(.2,.9,.3,1.2) var(--t-node-start) forwards,
+      nodeGlowPulse 0.5s ease-in-out calc(var(--t-node-end) - 0.1s) 1;
+  }
+  @keyframes nodeIn{
+    0%   { opacity:0; transform:scale(0); }
+    70%  { opacity:1; transform:scale(1.2); }
+    100% { opacity:1; transform:scale(1);
+           filter:drop-shadow(0 0 26px var(--mustard)) drop-shadow(0 0 55px rgba(253,198,34,0.6)); }
+  }
+  @keyframes nodeGlowPulse{
+    0%   { filter:drop-shadow(0 0 26px var(--mustard)) drop-shadow(0 0 55px rgba(253,198,34,0.6)); }
+    50%  { filter:drop-shadow(0 0 46px var(--mustard)) drop-shadow(0 0 90px rgba(253,198,34,0.85)); }
+    100% { filter:drop-shadow(0 0 26px var(--mustard)) drop-shadow(0 0 55px rgba(253,198,34,0.6)); }
+  }
+
+  /* ---------- shockwave rings ---------- */
+  .ring{
+    fill:none;
+    stroke:var(--mustard);
+    stroke-width:6;
+    opacity:0;
+  }
+  #ring-1{ animation: shockwave var(--t-ring-dur) ease-out var(--t-ring1-start) forwards; }
+  #ring-2{ animation: shockwave var(--t-ring-dur) ease-out var(--t-ring2-start) forwards; }
+
+  @keyframes shockwave{
+    0%   { opacity:0.9; transform:scale(0.15); stroke-width:8; }
+    100% { opacity:0;   transform:scale(9);    stroke-width:0.5; }
+  }
+
+  /* ---------- scene out ---------- */
+  .stage{
+    animation: sceneOut 0.35s ease-in var(--t-scene-out-start) forwards;
+  }
+  @keyframes sceneOut{
+    0%   { opacity:1; }
+    100% { opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="title">YOU NEED A TEAM WITH<br/>THE BUSINESS ACUMEN</div>
+
+  <svg class="network" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <!-- reusable icon art, positioned via <use> inside each group's local 0,0..140,140 box -->
+      <g id="art-chess" class="icon-art">
+        <!-- pawn: head, neck, body, base -->
+        <circle cx="70" cy="38" r="15"/>
+        <path d="M56,54 L84,54 L92,80 L48,80 Z"/>
+        <rect x="42" y="86" width="56" height="10" rx="4"/>
+        <rect x="32" y="98" width="76" height="9" rx="4"/>
+      </g>
+
+      <g id="art-pie">
+        <circle class="icon-art" cx="70" cy="65" r="34"/>
+        <path class="icon-art filled" d="M70,65 L70,31 A34,34 0 0,1 100,82 Z"/>
+        <line class="icon-art" x1="70" y1="65" x2="70" y2="31"/>
+        <line class="icon-art" x1="70" y1="65" x2="100" y2="82"/>
+      </g>
+
+      <g id="art-market">
+        <line class="icon-art" x1="24" y1="100" x2="88" y2="100"/>
+        <rect class="icon-art" x="28" y="80" width="12" height="20"/>
+        <rect class="icon-art" x="46" y="64" width="12" height="36"/>
+        <rect class="icon-art" x="64" y="46" width="12" height="54"/>
+        <circle class="icon-art" cx="92" cy="52" r="22"/>
+        <line class="icon-art" x1="107" y1="67" x2="122" y2="82"/>
+      </g>
+    </defs>
+
+    <!-- connecting lines: strategy(420,560) - margins(800,360) - market(1180,560) -->
+    <g class="lines">
+      <line id="line-12" class="link" x1="490" y1="530" x2="750" y2="400" style="--len:305; stroke-dasharray:305;"/>
+      <line id="line-23" class="link" x1="850" y1="400" x2="1110" y2="530" style="--len:305; stroke-dasharray:305;"/>
+      <line id="line-13" class="link" x1="500" y1="580" x2="1100" y2="580" style="--len:600; stroke-dasharray:600;"/>
+    </g>
+
+    <!-- STRATEGY -->
+    <g transform="translate(420,560)">
+      <g id="icon-strategy" class="icon-group">
+        <circle class="icon-badge" r="82"/>
+        <use href="#art-chess" x="-70" y="-70"/>
+        <text class="icon-label" y="118">STRATEGY</text>
+      </g>
+    </g>
+
+    <!-- MARGINS -->
+    <g transform="translate(800,360)">
+      <g id="icon-margins" class="icon-group">
+        <circle class="icon-badge" r="82"/>
+        <use href="#art-pie" x="-70" y="-70"/>
+        <text class="icon-label" y="118">MARGINS</text>
+      </g>
+    </g>
+
+    <!-- MARKET -->
+    <g transform="translate(1180,560)">
+      <g id="icon-market" class="icon-group">
+        <circle class="icon-badge" r="82"/>
+        <use href="#art-market" x="-70" y="-70"/>
+        <text class="icon-label" y="118">MARKET</text>
+      </g>
+    </g>
+
+    <!-- convergence node + shockwave, centered on triangle centroid -->
+    <g class="converge-node" transform="translate(800,480)">
+      <circle id="node-core" r="28"/>
+    </g>
+    <g transform="translate(800,480)">
+      <circle id="ring-1" class="ring" r="60"/>
+      <circle id="ring-2" class="ring" r="60"/>
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>
