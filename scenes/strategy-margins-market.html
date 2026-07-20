@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Strategy, Margins, Market — Flat Long-Shadow Icon Grid</title>
+<meta name="description" content="Flat 2.0 long-shadow icon motion graphic: strategy / margins / market icon clusters converge around a mustard target badge into one color-coded grid. 13s, 1600x900, loop-friendly." />
+<style>
+  :root{
+    --mustard:#E6A817;
+    --teal:#1B9C85;
+    --navy:#16324F;
+    --coral:#F76C5E;
+    --gold:#C9962C;
+    --red:#E63946;
+    --blue:#2274A5;
+    --white:#FFFFFF;
+    --shadow-color:#000000;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--white);
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:1600px;
+    height:900px;
+    background:var(--white);
+    overflow:hidden;
+  }
+
+  svg.scene{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+
+  #camera{
+    transform-box: view-box;
+    transform-origin: 800px 450px;
+    animation:
+      cameraPullback 13s cubic-bezier(.45,0,.2,1) forwards,
+      cameraFade 13s linear forwards;
+  }
+
+  @keyframes cameraPullback{
+    0%      { scale: 1; }
+    58.46%  { scale: 1; }
+    70.00%  { scale: 0.86; }
+    100%    { scale: 0.86; }
+  }
+  @keyframes cameraFade{
+    0%      { opacity: 1; }
+    84.62%  { opacity: 1; }
+    96.15%  { opacity: 0; }
+    100%    { opacity: 0; }
+  }
+
+  .badge-shadow{ fill:var(--shadow-color); opacity:0.09; }
+  .glyph{ fill:none; stroke:var(--white); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+  .glyph.filled{ fill:var(--white); stroke:none; }
+
+  .icon-anim{
+    transform-origin: 0px 0px;
+    opacity:0;
+  }
+
+  #ic-center{
+    animation: kf-center 13s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes kf-center{
+    0%      { scale:0;    rotate:0deg;  opacity:0; }
+    3.85%   { scale:1.15; rotate:0deg;  opacity:1; }
+    6.92%   { scale:1;    rotate:0deg;  opacity:1; }
+    43.08%  { scale:1;    rotate:0deg;  opacity:1; }
+    46.92%  { scale:1.07; rotate:6deg;  opacity:1; }
+    50.77%  { scale:1;    rotate:-6deg; opacity:1; }
+    54.62%  { scale:1.07; rotate:6deg;  opacity:1; }
+    58.46%  { scale:1;    rotate:0deg;  opacity:1; }
+    100%    { scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-compass{ animation: kf-compass 13s ease-out forwards; }
+  @keyframes kf-compass{
+    0%      { translate:-610px -70px; scale:.4;  rotate:0deg;  opacity:0; }
+    12.31%  { translate:-610px -70px; scale:.4;  rotate:0deg;  opacity:0; }
+    16.92%  { translate:-260px -70px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    18.46%  { translate:-260px -70px; scale:1;    rotate:0deg; opacity:1; }
+    20.00%  { translate:-260px -70px; scale:1.06; rotate:0deg; opacity:1; }
+    23.08%  { translate:-260px -70px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:-260px -70px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:140px -120px; scale:.85;  rotate:22deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-chess{ animation: kf-chess 13s ease-out forwards; }
+  @keyframes kf-chess{
+    0%      { translate:-650px -120px; scale:.4;  rotate:0deg; opacity:0; }
+    13.85%  { translate:-650px -120px; scale:.4;  rotate:0deg; opacity:0; }
+    18.46%  { translate:-300px -120px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    20.00%  { translate:-300px -120px; scale:1;    rotate:0deg; opacity:1; }
+    21.54%  { translate:-300px -120px; scale:1.06; rotate:0deg; opacity:1; }
+    24.62%  { translate:-300px -120px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:-300px -120px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:90px -70px;    scale:.85;  rotate:18deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-chartline{ animation: kf-chartline 13s ease-out forwards; }
+  @keyframes kf-chartline{
+    0%      { translate:-570px -170px; scale:.4;  rotate:0deg; opacity:0; }
+    15.38%  { translate:-570px -170px; scale:.4;  rotate:0deg; opacity:0; }
+    20.00%  { translate:-220px -170px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    21.54%  { translate:-220px -170px; scale:1;    rotate:0deg; opacity:1; }
+    23.08%  { translate:-220px -170px; scale:1.06; rotate:0deg; opacity:1; }
+    26.15%  { translate:-220px -170px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:-220px -170px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:140px -120px;  scale:.85;  rotate:20deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-coin{ animation: kf-coin 13s ease-out forwards; }
+  @keyframes kf-coin{
+    0%      { translate:660px 480px; scale:.4;  rotate:0deg; opacity:0; }
+    20.00%  { translate:660px 480px; scale:.4;  rotate:0deg; opacity:0; }
+    24.62%  { translate:310px 480px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    26.15%  { translate:310px 480px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:310px 480px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:-90px 280px; scale:.85;  rotate:-20deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;     scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;     scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-percent{ animation: kf-percent 13s ease-out forwards; }
+  @keyframes kf-percent{
+    0%      { translate:590px 130px; scale:.4;  rotate:0deg; opacity:0; }
+    21.54%  { translate:590px 130px; scale:.4;  rotate:0deg; opacity:0; }
+    26.15%  { translate:240px 130px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    27.69%  { translate:240px 130px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:240px 130px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:-60px 50px;  scale:.85;  rotate:-18deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;     scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;     scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-bars{ animation: kf-bars 13s ease-out forwards; }
+  @keyframes kf-bars{
+    0%      { translate:520px -220px; scale:.4;  rotate:0deg; opacity:0; }
+    23.08%  { translate:520px -220px; scale:.4;  rotate:0deg; opacity:0; }
+    27.69%  { translate:170px -220px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    29.23%  { translate:170px -220px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:170px -220px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:-110px -90px; scale:.85;  rotate:-16deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-globe{ animation: kf-globe 13s ease-out forwards; }
+  @keyframes kf-globe{
+    0%      { translate:-200px -360px; scale:.4;  rotate:0deg; opacity:0; }
+    27.69%  { translate:-200px -360px; scale:.4;  rotate:0deg; opacity:0; }
+    32.31%  { translate:-200px -10px;  scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    33.85%  { translate:-200px -10px;  scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:-200px -10px;  scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:-50px 180px;   scale:.85;  rotate:14deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;       scale:1;    rotate:0deg;  opacity:1; }
+  }
+
+  #ic-handshake{ animation: kf-handshake 13s ease-out forwards; }
+  @keyframes kf-handshake{
+    0%      { translate:0px -780px; scale:.4;  rotate:0deg; opacity:0; }
+    29.23%  { translate:0px -780px; scale:.4;  rotate:0deg; opacity:0; }
+    33.85%  { translate:0px -430px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    35.38%  { translate:0px -430px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:0px -430px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:50px -170px; scale:.85; rotate:-14deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;     scale:1;   rotate:0deg;   opacity:1; }
+    100%    { translate:0px 0px;     scale:1;   rotate:0deg;   opacity:1; }
+  }
+
+  #ic-storefront{ animation: kf-storefront 13s ease-out forwards; }
+  @keyframes kf-storefront{
+    0%      { translate:200px -960px; scale:.4;  rotate:0deg; opacity:0; }
+    30.77%  { translate:200px -960px; scale:.4;  rotate:0deg; opacity:0; }
+    35.38%  { translate:200px -610px; scale:1.08; rotate:0deg; opacity:1; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+    36.92%  { translate:200px -610px; scale:1;    rotate:0deg; opacity:1; }
+    43.08%  { translate:200px -610px; scale:1;    rotate:0deg;  opacity:1; }
+    50.77%  { translate:70px -320px;  scale:.85;  rotate:16deg; opacity:1; animation-timing-function:ease-in-out; }
+    58.46%  { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+    100%    { translate:0px 0px;      scale:1;    rotate:0deg;  opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <!-- long-shadow ribbon: unrotated, points straight down from origin; rotated 45deg per-use -->
+      <g id="art-compass">
+        <circle class="glyph" r="26"/>
+        <path class="glyph filled" d="M0,-18 L6,0 L0,18 L-6,0 Z"/>
+        <circle class="glyph filled" r="3"/>
+      </g>
+
+      <g id="art-chess">
+        <circle class="glyph filled" cx="0" cy="-18" r="8"/>
+        <path class="glyph filled" d="M-8,-2 L8,-2 L13,13 L-13,13 Z"/>
+        <rect class="glyph filled" x="-15" y="15" width="30" height="7" rx="3"/>
+      </g>
+
+      <g id="art-chartline">
+        <path class="glyph" d="M-24,18 L-8,2 L6,10 L24,-18"/>
+        <circle class="glyph filled" cx="-24" cy="18" r="3.5"/>
+        <circle class="glyph filled" cx="-8" cy="2" r="3.5"/>
+        <circle class="glyph filled" cx="6" cy="10" r="3.5"/>
+        <circle class="glyph filled" cx="24" cy="-18" r="3.5"/>
+      </g>
+
+      <g id="art-coin">
+        <circle class="glyph" r="24"/>
+        <circle class="glyph" r="13"/>
+      </g>
+
+      <g id="art-percent">
+        <circle class="glyph" cx="-14" cy="-14" r="6"/>
+        <circle class="glyph" cx="14" cy="14" r="6"/>
+        <line class="glyph" x1="16" y1="-16" x2="-16" y2="16"/>
+      </g>
+
+      <g id="art-bars">
+        <line class="glyph" x1="-26" y1="22" x2="26" y2="22"/>
+        <rect class="glyph filled" x="-22" y="6" width="10" height="16"/>
+        <rect class="glyph filled" x="-5" y="-6" width="10" height="28"/>
+        <rect class="glyph filled" x="12" y="-20" width="10" height="42"/>
+      </g>
+
+      <g id="art-globe">
+        <circle class="glyph" r="25"/>
+        <ellipse class="glyph" cx="0" cy="0" rx="25" ry="9"/>
+        <line class="glyph" x1="0" y1="-25" x2="0" y2="25"/>
+      </g>
+
+      <g id="art-handshake">
+        <rect class="glyph filled" x="-27" y="-6" width="30" height="12" rx="6" transform="rotate(-16)"/>
+        <rect class="glyph filled" x="-3" y="-6" width="30" height="12" rx="6" transform="rotate(16)"/>
+        <circle class="glyph filled" r="4.5"/>
+      </g>
+
+      <g id="art-storefront">
+        <path class="glyph filled" d="M-25,-3 L25,-3 L18,-17 L-18,-17 Z"/>
+        <rect class="glyph" x="-20" y="-3" width="40" height="24"/>
+        <rect class="glyph filled" x="-6" y="9" width="12" height="12"/>
+      </g>
+
+      <g id="art-target">
+        <circle class="glyph" r="48"/>
+        <circle class="glyph" r="30"/>
+        <circle class="glyph filled" r="13"/>
+      </g>
+    </defs>
+
+    <g id="camera">
+
+      <!-- STRATEGY: teal, navy, coral -->
+      <g transform="translate(560,370)">
+        <g id="ic-compass" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <circle r="68" fill="var(--teal)"/>
+          <use href="#art-compass"/>
+        </g>
+      </g>
+
+      <g transform="translate(560,570)">
+        <g id="ic-chess" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <rect x="-68" y="-68" width="136" height="136" rx="22" fill="var(--navy)"/>
+          <use href="#art-chess"/>
+        </g>
+      </g>
+
+      <g transform="translate(560,770)">
+        <g id="ic-chartline" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <rect x="-68" y="-68" width="136" height="136" rx="22" fill="var(--coral)"/>
+          <use href="#art-chartline"/>
+        </g>
+      </g>
+
+      <!-- MARGINS: gold, red, teal -->
+      <g transform="translate(1040,170)">
+        <g id="ic-coin" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <circle r="68" fill="var(--gold)"/>
+          <use href="#art-coin"/>
+        </g>
+      </g>
+
+      <g transform="translate(1040,370)">
+        <g id="ic-percent" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <rect x="-68" y="-68" width="136" height="136" rx="22" fill="var(--red)"/>
+          <use href="#art-percent"/>
+        </g>
+      </g>
+
+      <g transform="translate(1040,570)">
+        <g id="ic-bars" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <circle r="68" fill="var(--teal)"/>
+          <use href="#art-bars"/>
+        </g>
+      </g>
+
+      <!-- MARKET: blue, coral, teal -->
+      <g transform="translate(800,170)">
+        <g id="ic-globe" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <circle r="68" fill="var(--blue)"/>
+          <use href="#art-globe"/>
+        </g>
+      </g>
+
+      <g transform="translate(800,570)">
+        <g id="ic-handshake" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <rect x="-68" y="-68" width="136" height="136" rx="22" fill="var(--coral)"/>
+          <use href="#art-handshake"/>
+        </g>
+      </g>
+
+      <g transform="translate(800,770)">
+        <g id="ic-storefront" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-68" y="0" width="136" height="176"/></g>
+          <circle r="68" fill="var(--teal)"/>
+          <use href="#art-storefront"/>
+        </g>
+      </g>
+
+      <!-- OPENING / CENTER anchor: mustard target badge -->
+      <g transform="translate(800,370)">
+        <g id="ic-center" class="icon-anim">
+          <g transform="rotate(-45)"><rect class="badge-shadow" x="-110" y="0" width="220" height="290"/></g>
+          <rect x="-110" y="-110" width="220" height="220" rx="36" fill="var(--mustard)"/>
+          <use href="#art-target"/>
+        </g>
+      </g>
+
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>
